@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HalaChat - تطبيق الدردشة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-50: #fdf2f8;
+            --pink-100: #fce7f3;
+            --pink-200: #fbcfe8;
+            --pink-300: #f9a8d4;
+            --pink-400: #f472b6;
+            --pink-500: #ec4899;
+            --pink-600: #db2777;
+            --pink-700: #be185d;
+            --white: #ffffff;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-600: #4b5563;
+            --gray-800: #1f2937;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--white);
+            color: var(--gray-800);
+            overflow-x: hidden;
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--pink-100);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--pink-600);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--pink-400), var(--pink-600));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray-600);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--pink-600);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 20px 80px;
+            position: relative;
+            background: linear-gradient(180deg, var(--pink-50) 0%, var(--white) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(244,114,182,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -150px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(236,72,153,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--pink-100);
+            color: var(--pink-700);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--pink-500), var(--pink-700));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--gray-600);
+            max-width: 500px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--pink-500), var(--pink-600));
+            color: white;
+            padding: 14px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(236,72,153,0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 30px rgba(236,72,153,0.4);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--pink-600);
+            padding: 14px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            border: 2px solid var(--pink-200);
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: var(--pink-50);
+            border-color: var(--pink-400);
+        }
+
+        /* Features */
+        .features {
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 50px;
+            color: var(--gray-800);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--gray-50);
+            border: 1px solid var(--pink-100);
+            border-radius: 20px;
+            padding: 36px 28px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(236,72,153,0.1);
+            border-color: var(--pink-300);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--pink-100), var(--pink-200));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--gray-800);
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: var(--gray-600);
+            line-height: 1.7;
+        }
+
+        /* Download */
+        .download {
+            padding: 80px 20px;
+            text-align: center;
+            background: linear-gradient(180deg, var(--white) 0%, var(--pink-50) 100%);
+        }
+
+        .download h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .download p {
+            color: var(--gray-600);
+            margin-bottom: 30px;
+            font-size: 1.05rem;
+        }
+
+        .store-badge {
+            display: inline-block;
+        }
+
+        .store-badge img {
+            height: 52px;
+            border-radius: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--gray-800);
+            color: rgba(255,255,255,0.7);
+            padding: 50px 20px 30px;
+        }
+
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-brand {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--pink-400);
+            margin-bottom: 10px;
+        }
+
+        .footer-desc {
+            font-size: 0.85rem;
+            max-width: 280px;
+            line-height: 1.7;
+        }
+
+        .footer-links h4 {
+            color: white;
+            font-weight: 700;
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+        }
+
+        .footer-links a {
+            display: block;
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--pink-400);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .social-links a {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--pink-600);
+            color: white;
+        }
+
+        .footer-bottom {
+            max-width: 1000px;
+            margin: 30px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            nav {
+                padding: 14px 20px;
+            }
+            .nav-links {
+                gap: 16px;
+            }
+            .nav-links a {
+                font-size: 0.82rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .footer-desc {
+                max-width: 100%;
+            }
+            .social-links {
+                justify-content: center;
+            }
+        }
+
+        /* Hamburger */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--pink-600);
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .menu-toggle { display: block; }
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                gap: 16px;
+                border-bottom: 1px solid var(--pink-100);
+                box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            }
+            .nav-links.active { display: flex; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="logo">
+        <div class="logo-icon">💬</div>
+        HalaChat
+    </a>
+    <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')">☰</button>
+    <ul class="nav-links">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="privacy.html">سياسة الخصوصية</a></li>
+        <li><a href="terms.html">شروط الاستخدام</a></li>
+        <li><a href="contact.html">اتصل بنا</a></li>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div class="hero-badge">✨ تطبيق دردشة مميز</div>
+    <h1>تواصل مع الجميع عبر<br><span>HalaChat</span></h1>
+    <p>دردش مع أصدقائك، انضم لغرف الدردشة، وشارك اللحظات الجميلة بكل سهولة وأمان.</p>
+    <div class="hero-buttons">
+        <a href="https://apps.apple.com/app/id1463322749" class="btn-primary">حمّل التطبيق</a>
+        <a href="#features" class="btn-secondary">اكتشف المزيد</a>
+    </div>
+</section>
+
+<section class="features" id="features">
+    <h2 class="section-title">مميزات التطبيق</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">💬</div>
+            <h3>محادثات خاصة</h3>
+            <p>تواصل مع أصدقائك في محادثات خاصة وآمنة بكل سهولة.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">👥</div>
+            <h3>غرف الدردشة</h3>
+            <p>انضم لغرف دردشة متنوعة وتعرف على أشخاص جدد.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📷</div>
+            <h3>مشاركة الصور</h3>
+            <p>شارك صورك ولحظاتك المميزة مع من تحب.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🔒</div>
+            <h3>أمان وخصوصية</h3>
+            <p>حسابك وبياناتك محمية بأعلى معايير الأمان.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🎨</div>
+            <h3>تصميم بسيط</h3>
+            <p>واجهة سهلة الاستخدام ومصممة بعناية لتجربة ممتعة.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🆓</div>
+            <h3>مجاني بالكامل</h3>
+            <p>استمتع بجميع المميزات بشكل مجاني تماماً.</p>
+        </div>
+    </div>
+</section>
+
+<section class="download">
+    <h2>حمّل التطبيق الآن</h2>
+    <p>متوفر على App Store</p>
+    <a href="https://apps.apple.com/app/id1463322749" class="store-badge">
+        <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on App Store">
+    </a>
+</section>
+
+<footer>
+    <div class="footer-content">
+        <div>
+            <div class="footer-brand">💬 HalaChat</div>
+            <p class="footer-desc">تطبيق دردشة عربي يتيح لك التواصل مع الأصدقاء والعائلة بكل سهولة وأمان.</p>
+            <div class="social-links">
+                <a href="https://x.com/B_c_Arab" target="_blank">𝕏</a>
+                <a href="https://www.instagram.com/hala.chat/" target="_blank">📸</a>
+            </div>
+        </div>
+        <div class="footer-links">
+            <h4>روابط مهمة</h4>
+            <a href="privacy.html">سياسة الخصوصية</a>
+            <a href="terms.html">شروط الاستخدام</a>
+            <a href="contact.html">اتصل بنا</a>
+        </div>
+        <div class="footer-links">
+            <h4>تواصل معنا</h4>
+            <a href="mailto:kaebs19@gmail.com">kaebs19@gmail.com</a>
+            <a href="https://x.com/B_c_Arab" target="_blank">تويتر</a>
+            <a href="https://www.instagram.com/hala.chat/" target="_blank">انستقرام</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        &copy; 2025 HalaChat. جميع الحقوق محفوظة.
+    </div>
+</footer>
+
+</body>
+</html>

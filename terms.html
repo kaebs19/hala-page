@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شروط الاستخدام - HalaChat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-50: #fdf2f8; --pink-100: #fce7f3; --pink-200: #fbcfe8;
+            --pink-400: #f472b6; --pink-500: #ec4899; --pink-600: #db2777; --pink-700: #be185d;
+            --white: #ffffff; --gray-50: #f9fafb; --gray-600: #4b5563; --gray-800: #1f2937;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Tajawal', sans-serif; background: var(--white); color: var(--gray-800); }
+
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 18px 40px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100; background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(12px); border-bottom: 1px solid var(--pink-100);
+        }
+        .logo { font-size: 1.6rem; font-weight: 900; color: var(--pink-600); text-decoration: none; display: flex; align-items: center; gap: 8px; }
+        .logo-icon { width: 36px; height: 36px; background: linear-gradient(135deg, var(--pink-400), var(--pink-600)); border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.1rem; }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--gray-600); font-weight: 500; font-size: 0.95rem; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--pink-600); }
+
+        .page-header {
+            padding: 140px 20px 50px; text-align: center;
+            background: linear-gradient(180deg, var(--pink-50) 0%, var(--white) 100%);
+        }
+        .page-header h1 {
+            font-size: 2.5rem; font-weight: 900;
+            background: linear-gradient(135deg, var(--pink-500), var(--pink-700));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .page-header p { color: var(--gray-600); margin-top: 10px; }
+
+        .content { max-width: 780px; margin: 0 auto; padding: 40px 20px 80px; }
+        .content h2 { font-size: 1.3rem; font-weight: 800; color: var(--pink-600); margin: 36px 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--pink-100); }
+        .content p { font-size: 0.95rem; line-height: 1.9; color: var(--gray-600); margin-bottom: 14px; }
+
+        footer { background: var(--gray-800); color: rgba(255,255,255,0.7); padding: 30px 20px; text-align: center; font-size: 0.85rem; }
+        footer a { color: var(--pink-400); text-decoration: none; }
+
+        .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: var(--pink-600); cursor: pointer; }
+        @media (max-width: 600px) {
+            nav { padding: 14px 20px; }
+            .menu-toggle { display: block; }
+            .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: white; flex-direction: column; padding: 20px; gap: 16px; border-bottom: 1px solid var(--pink-100); }
+            .nav-links.active { display: flex; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="logo"><div class="logo-icon">💬</div> HalaChat</a>
+    <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')">☰</button>
+    <ul class="nav-links">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="privacy.html">سياسة الخصوصية</a></li>
+        <li><a href="terms.html">شروط الاستخدام</a></li>
+        <li><a href="contact.html">اتصل بنا</a></li>
+    </ul>
+</nav>
+
+<div class="page-header">
+    <h1>شروط الاستخدام</h1>
+    <p>آخر تحديث: يناير 2025</p>
+</div>
+
+<div class="content">
+    <h2>القبول بالشروط</h2>
+    <p>باستخدامك لتطبيق HalaChat، فإنك توافق على الالتزام بشروط الاستخدام هذه. إذا كنت لا توافق على أي من هذه الشروط، يرجى عدم استخدام التطبيق.</p>
+
+    <h2>الأهلية</h2>
+    <p>يجب أن يكون عمرك 17 عاماً أو أكثر لاستخدام هذا التطبيق. باستخدامك للتطبيق، فإنك تؤكد أنك تستوفي هذا الشرط.</p>
+
+    <h2>حسابك</h2>
+    <p>أنت مسؤول عن الحفاظ على سرية بيانات تسجيل الدخول الخاصة بك، بما في ذلك البريد الإلكتروني وكلمة المرور. أنت مسؤول عن جميع الأنشطة التي تتم من خلال حسابك.</p>
+    <p>يرجى إخطارنا فوراً في حالة أي استخدام غير مصرح به لحسابك.</p>
+
+    <h2>السلوك المقبول</h2>
+    <p>عند استخدام HalaChat، يجب عليك الالتزام بالآداب العامة واحترام المستخدمين الآخرين. يُحظر نشر محتوى مسيء أو مخالف أو غير لائق، والتحرش أو التنمر على المستخدمين الآخرين، وانتحال هوية شخص آخر، واستخدام التطبيق لأغراض غير قانونية، وإرسال رسائل مزعجة أو غير مرغوب فيها (سبام).</p>
+
+    <h2>المحتوى</h2>
+    <p>أنت مسؤول عن المحتوى الذي تشاركه عبر التطبيق، بما في ذلك الرسائل والصور. نحتفظ بالحق في إزالة أي محتوى يخالف هذه الشروط أو يُعتبر غير مناسب.</p>
+
+    <h2>الإعلانات</h2>
+    <p>يحتوي التطبيق على إعلانات مقدمة من Google AdMob. باستخدامك للتطبيق، فإنك توافق على عرض هذه الإعلانات كجزء من تجربة الاستخدام.</p>
+
+    <h2>الملكية الفكرية</h2>
+    <p>جميع الحقوق المتعلقة بالتطبيق، بما في ذلك التصميم والشعار والكود البرمجي، محفوظة لـ HalaChat. لا يجوز نسخ أو تعديل أو توزيع أي جزء من التطبيق دون إذن مسبق.</p>
+
+    <h2>إنهاء الحساب</h2>
+    <p>نحتفظ بالحق في تعليق أو إنهاء حسابك في حالة انتهاك هذه الشروط، دون إشعار مسبق. يمكنك أيضاً حذف حسابك في أي وقت من خلال إعدادات التطبيق.</p>
+
+    <h2>إخلاء المسؤولية</h2>
+    <p>يُقدم التطبيق "كما هو" دون أي ضمانات صريحة أو ضمنية. لا نتحمل المسؤولية عن أي أضرار مباشرة أو غير مباشرة ناتجة عن استخدام التطبيق.</p>
+    <p>لا نتحمل المسؤولية عن المحتوى الذي يتم تبادله بين المستخدمين أو عن أي تفاعلات تحدث من خلال التطبيق.</p>
+
+    <h2>التعديلات</h2>
+    <p>نحتفظ بالحق في تعديل هذه الشروط في أي وقت. سيتم إشعارك بالتغييرات الجوهرية عبر التطبيق. استمرارك في استخدام التطبيق بعد التعديل يعني موافقتك على الشروط المحدّثة.</p>
+
+    <h2>القانون المعمول به</h2>
+    <p>تخضع هذه الشروط وتُفسَّر وفقاً للقوانين المعمول بها. أي نزاع ينشأ عن استخدام التطبيق يخضع للاختصاص القضائي المناسب.</p>
+
+    <h2>تواصل معنا</h2>
+    <p>لأي استفسارات حول شروط الاستخدام، يرجى التواصل معنا عبر: <a href="mailto:kaebs19@gmail.com" style="color: var(--pink-600);">kaebs19@gmail.com</a></p>
+</div>
+
+<footer>
+    &copy; 2025 HalaChat. جميع الحقوق محفوظة. | <a href="index.html">الرئيسية</a>
+</footer>
+
+</body>
+</html>

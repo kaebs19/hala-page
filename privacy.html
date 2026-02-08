@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سياسة الخصوصية - HalaChat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-50: #fdf2f8;
+            --pink-100: #fce7f3;
+            --pink-200: #fbcfe8;
+            --pink-300: #f9a8d4;
+            --pink-400: #f472b6;
+            --pink-500: #ec4899;
+            --pink-600: #db2777;
+            --pink-700: #be185d;
+            --white: #ffffff;
+            --gray-50: #f9fafb;
+            --gray-100: #f3f4f6;
+            --gray-600: #4b5563;
+            --gray-800: #1f2937;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Tajawal', sans-serif; background: var(--white); color: var(--gray-800); }
+
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 18px 40px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 100; background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(12px); border-bottom: 1px solid var(--pink-100);
+        }
+        .logo {
+            font-size: 1.6rem; font-weight: 900; color: var(--pink-600);
+            text-decoration: none; display: flex; align-items: center; gap: 8px;
+        }
+        .logo-icon {
+            width: 36px; height: 36px;
+            background: linear-gradient(135deg, var(--pink-400), var(--pink-600));
+            border-radius: 10px; display: flex; align-items: center;
+            justify-content: center; color: white; font-size: 1.1rem;
+        }
+        .nav-links { display: flex; gap: 28px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--gray-600); font-weight: 500; font-size: 0.95rem; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--pink-600); }
+
+        .page-header {
+            padding: 140px 20px 50px;
+            text-align: center;
+            background: linear-gradient(180deg, var(--pink-50) 0%, var(--white) 100%);
+        }
+        .page-header h1 {
+            font-size: 2.5rem; font-weight: 900;
+            background: linear-gradient(135deg, var(--pink-500), var(--pink-700));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .page-header p { color: var(--gray-600); margin-top: 10px; font-size: 1rem; }
+
+        .content {
+            max-width: 780px; margin: 0 auto; padding: 40px 20px 80px;
+        }
+        .content h2 {
+            font-size: 1.3rem; font-weight: 800; color: var(--pink-600);
+            margin: 36px 0 14px; padding-bottom: 8px;
+            border-bottom: 2px solid var(--pink-100);
+        }
+        .content p {
+            font-size: 0.95rem; line-height: 1.9; color: var(--gray-600); margin-bottom: 14px;
+        }
+
+        footer {
+            background: var(--gray-800); color: rgba(255,255,255,0.7); padding: 30px 20px; text-align: center; font-size: 0.85rem;
+        }
+        footer a { color: var(--pink-400); text-decoration: none; }
+
+        .menu-toggle { display: none; background: none; border: none; font-size: 1.5rem; color: var(--pink-600); cursor: pointer; }
+        @media (max-width: 600px) {
+            nav { padding: 14px 20px; }
+            .menu-toggle { display: block; }
+            .nav-links {
+                display: none; position: absolute; top: 100%; left: 0; right: 0;
+                background: white; flex-direction: column; padding: 20px; gap: 16px;
+                border-bottom: 1px solid var(--pink-100);
+            }
+            .nav-links.active { display: flex; }
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <a href="index.html" class="logo"><div class="logo-icon">💬</div> HalaChat</a>
+    <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')">☰</button>
+    <ul class="nav-links">
+        <li><a href="index.html">الرئيسية</a></li>
+        <li><a href="privacy.html">سياسة الخصوصية</a></li>
+        <li><a href="terms.html">شروط الاستخدام</a></li>
+        <li><a href="contact.html">اتصل بنا</a></li>
+    </ul>
+</nav>
+
+<div class="page-header">
+    <h1>سياسة الخصوصية</h1>
+    <p>آخر تحديث: يناير 2025</p>
+</div>
+
+<div class="content">
+    <h2>مقدمة</h2>
+    <p>نحن في HalaChat نحترم خصوصيتك ونلتزم بحماية بياناتك الشخصية. توضح سياسة الخصوصية هذه كيفية جمع واستخدام وحماية معلوماتك عند استخدام تطبيقنا.</p>
+
+    <h2>المعلومات التي نجمعها</h2>
+    <p>عند التسجيل في التطبيق، نقوم بجمع البريد الإلكتروني وكلمة المرور لإنشاء حسابك وتأمينه. كما قد نجمع معلومات الملف الشخصي مثل الاسم المعروض والصورة الشخصية التي تختار مشاركتها.</p>
+    <p>يتم جمع بيانات الاستخدام بشكل تلقائي مثل نوع الجهاز ونظام التشغيل وذلك لتحسين أداء التطبيق وتجربة المستخدم.</p>
+
+    <h2>كيف نستخدم معلوماتك</h2>
+    <p>نستخدم المعلومات التي نجمعها لتوفير خدمات المراسلة والدردشة، وتحسين وتطوير التطبيق، وإرسال إشعارات مهمة متعلقة بحسابك، وضمان أمان التطبيق ومنع الاستخدام غير المشروع.</p>
+
+    <h2>خدمات الطرف الثالث</h2>
+    <p>يستخدم التطبيق خدمة Firebase من Google لإدارة الحسابات وتخزين البيانات. كما نستخدم Google AdMob لعرض الإعلانات داخل التطبيق. قد تقوم هذه الخدمات بجمع معلومات وفقاً لسياسات الخصوصية الخاصة بها.</p>
+    <p>نوصي بمراجعة سياسة خصوصية Google للاطلاع على كيفية تعاملها مع بياناتك: <a href="https://policies.google.com/privacy" style="color: var(--pink-600);">سياسة خصوصية Google</a></p>
+
+    <h2>الإعلانات</h2>
+    <p>يعرض التطبيق إعلانات من خلال Google AdMob. قد يتم استخدام معرّف الإعلان الخاص بجهازك لعرض إعلانات مخصصة. يمكنك التحكم في تفضيلات الإعلانات من خلال إعدادات جهازك.</p>
+
+    <h2>الرسائل والمحادثات</h2>
+    <p>نحن نحترم خصوصية محادثاتك. يتم تخزين الرسائل بشكل آمن على خوادمنا لتمكينك من الوصول إليها. لا نقوم بقراءة أو مشاركة محتوى رسائلك الخاصة مع أي طرف ثالث.</p>
+
+    <h2>حماية البيانات</h2>
+    <p>نتخذ إجراءات أمنية مناسبة لحماية معلوماتك من الوصول غير المصرح به أو التعديل أو الكشف أو التدمير. ومع ذلك، لا يمكن ضمان أمان أي نقل عبر الإنترنت بنسبة 100%.</p>
+
+    <h2>حقوقك</h2>
+    <p>يحق لك طلب الوصول إلى بياناتك الشخصية أو تعديلها أو حذفها. يمكنك أيضاً حذف حسابك بالكامل في أي وقت من خلال إعدادات التطبيق أو بالتواصل معنا.</p>
+
+    <h2>خصوصية الأطفال</h2>
+    <p>تطبيق HalaChat غير موجه للأطفال دون سن 17 عاماً. لا نقوم بجمع معلومات شخصية عن قصد من الأطفال. إذا علمنا أن طفلاً قد قدم لنا معلومات شخصية، سنتخذ خطوات لحذف هذه المعلومات.</p>
+
+    <h2>تغييرات على سياسة الخصوصية</h2>
+    <p>قد نقوم بتحديث سياسة الخصوصية من وقت لآخر. سيتم إشعارك بأي تغييرات جوهرية عبر التطبيق أو البريد الإلكتروني. ننصحك بمراجعة هذه الصفحة بشكل دوري.</p>
+
+    <h2>تواصل معنا</h2>
+    <p>إذا كان لديك أي أسئلة حول سياسة الخصوصية، يرجى التواصل معنا عبر البريد الإلكتروني: <a href="mailto:kaebs19@gmail.com" style="color: var(--pink-600);">kaebs19@gmail.com</a></p>
+</div>
+
+<footer>
+    &copy; 2025 HalaChat. جميع الحقوق محفوظة. | <a href="index.html">الرئيسية</a>
+</footer>
+
+</body>
+</html>
